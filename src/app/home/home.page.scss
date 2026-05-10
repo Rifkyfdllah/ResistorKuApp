@@ -1,0 +1,84 @@
+ion-toolbar {
+  --background: linear-gradient(135deg, #88b0c3, #a3e0ff);
+  --color: #ffffff;
+}
+ion-title {
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.section-label {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 14px;
+  margin-bottom: 10px;
+  color: #100d0d;
+}
+
+.band-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 30px 40px;
+  gap: 10px;
+}
+
+.resistor-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+}
+
+.lead {
+  width: 40px;
+  height: 3px;
+  background: #888;
+}
+
+ion-button {
+  background-color: #a3e0ff;
+  
+}
+
+.resistor-body {
+  display: flex;
+  align-items: stretch;
+  width: 220px;
+  height: 42px;
+  background: #f5deb3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #c9a96e;
+}
+
+.band {
+  flex: 1;
+}
+
+.band.gap {
+  margin-left: 6px;
+}
+
+.result-box {
+  text-align: center;
+  padding: 80px;
+}
+
+.result-box h1 {
+  margin: 0;
+  font-size: 42px;
+  color: #88b0c3;
+  font-weight: 900;
+}
+
+.result-box p {
+  margin-top: 8px 5px;
+  padding: 0 0 20px;
+  color: #666;
+}
+
+.error-text {
+  color: var(--ion-color-danger);
+  font-weight: 600;
+}

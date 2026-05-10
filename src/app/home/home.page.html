@@ -1,0 +1,137 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>ResistorKu</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Pilih jumlah gelang -->
+  <div class="section-label">Jumlah Gelang</div>
+
+  <div class="band-toggle ion-padding-horizontal">
+    <ion-button
+      expand="block"
+      [fill]="bandCount === 4 ? 'solid' : 'outline'"
+      (click)="setBandCount(4)">
+      4 Gelang
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      [fill]="bandCount === 5 ? 'solid' : 'outline'"
+      (click)="setBandCount(5)">
+      5 Gelang
+    </ion-button>
+  </div>
+
+  <!-- Visual resistor -->
+  <div class="resistor-wrap">
+    <div class="lead"></div>
+
+    <div class="resistor-body">
+      <div class="band" [style.background]="band1.color"></div>
+      <div class="band" [style.background]="band2.color"></div>
+
+      <div
+        class="band"
+        *ngIf="bandCount === 5"
+        [style.background]="band3.color">
+      </div>
+
+      <div class="band gap" [style.background]="bandMult.color"></div>
+      <div class="band gap" [style.background]="bandTol.color"></div>
+    </div>
+
+    <div class="lead"></div>
+  </div>
+
+  <!-- Form -->
+  <ion-card>
+
+    <ion-item>
+      <ion-label>Gelang 1</ion-label>
+      <ion-select [(ngModel)]="band1" interface="action-sheet">
+        <ion-select-option
+          *ngFor="let b of digitColors"
+          [value]="b">
+          {{ b.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Gelang 2</ion-label>
+      <ion-select [(ngModel)]="band2" interface="action-sheet">
+        <ion-select-option
+          *ngFor="let b of digitColors"
+          [value]="b">
+          {{ b.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item *ngIf="bandCount === 5">
+      <ion-label>Gelang 3</ion-label>
+      <ion-select [(ngModel)]="band3" interface="action-sheet">
+        <ion-select-option
+          *ngFor="let b of digitColors"
+          [value]="b">
+          {{ b.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Multiplier</ion-label>
+      <ion-select [(ngModel)]="bandMult" interface="action-sheet">
+        <ion-select-option
+          *ngFor="let b of multiplierColors"
+          [value]="b">
+          {{ b.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Toleransi</ion-label>
+      <ion-select [(ngModel)]="bandTol" interface="action-sheet">
+        <ion-select-option
+          *ngFor="let b of toleranceColors"
+          [value]="b">
+          {{ b.name }} {{ b.tolerance }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+  </ion-card>
+
+  <!-- Tombol -->
+    <ion-button expand="block" (click)="calculate()">
+      Hitung Nilai
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      (click)="reset()">
+      Reset
+    </ion-button>
+
+  <!-- Hasil -->
+  <ion-card *ngIf="showResult">
+    <ion-card-content class="result-box">
+
+      <div *ngIf="!hasError">
+        <h1>{{ result }}</h1>
+        <p>{{ tolerance }}</p>
+      </div>
+
+      <div *ngIf="hasError" class="error-text">
+        {{ result }}
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
